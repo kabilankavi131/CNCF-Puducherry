@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meetup Cheers • Puducherry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#072938;color:#fff9ea;font:clamp(18px,2vw,26px) system-ui}
+main{width:min(92%,1050px);margin:5vh auto}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header{font-weight:650}header span{color:#66ead4}
+section{margin:5vh 0;background:#fff7df;color:#072938;border-radius:28px;padding:5%;position:relative;overflow:hidden}
+h1{font-size:clamp(42px,6vw,78px);line-height:1.05;letter-spacing:-.055em;margin:.35em 0}
+strong{display:block;text-align:center;font-size:clamp(88px,14vw,180px);line-height:1}
+aside{text-align:center;min-width:24%;padding:1em;background:#ffbb65;border-radius:20px}
+button{font:inherit;font-weight:bold;background:#064f52;color:white;padding:.65em 1.3em;border:0;border-radius:3em;cursor:pointer}
+button:hover{background:#087273}footer{color:#95c7cf}code{color:white}
+</style>
+<main>
+<header>Cloud Native Puducherry <span>● {{ stage }}</span></header>
+<section>
+<div>INAUGURAL MEETUP &nbsp; / &nbsp; 26 DEC 2026
+<h1>Vanakkam,<br>Puducherry!</h1>
+<form action="/cheer" method="post"><button>Send a cheer +1</button></form></div>
+<aside><strong>{{ cheers }}</strong>{{ 'cheer' if cheers == 1 else 'cheers' }}</aside>
+</section>
+<footer>Host <code>{{ host }}</code> <a style="color:#66ead4" href="/health">Check health ↗</a></footer>
+</main>
+</html>
