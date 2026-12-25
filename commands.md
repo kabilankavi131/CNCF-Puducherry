@@ -1,6 +1,6 @@
 # Build the image :
 
-    docker build -f Dockerfile.normal -t flask-app-normal .
+    docker build -f Dockerfile.normal -t normal-app .
 
 # Run the container :
 
