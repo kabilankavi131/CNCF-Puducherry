@@ -4,7 +4,7 @@
 
 # Run the container :
 
-    docker run --name flask-normal -p 8080:8000 flask-app-normal
+    docker run --name flask-normal -p 8080:8080 flask-app-normal
 
 # Check the image size :
 
