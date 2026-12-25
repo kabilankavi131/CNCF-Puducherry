@@ -18,12 +18,10 @@ WORKDIR /app
 
 COPY --from=builder /packages /packages
 
-ENV PYTHONPATH=/packages
-
 COPY app.py .
 
 COPY templates/ templates/
 
 EXPOSE 8000
 
-CMD ["app.py"]
+CMD ["python", "app.py"]
