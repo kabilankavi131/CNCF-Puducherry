@@ -8,7 +8,9 @@ This repository shows how to run a Flask application using Docker, compare a reg
 
 - [Git](https://git-scm.com/)
 - [Docker](https://docs.docker.com/get-docker/) installed and running
-- Python 3 (optional, only to run the app without Docker)
+- Python 3.13 (optional, only to run the app without Docker)
+
+Check that Docker is ready with `docker version`.
 
 ## 1. Clone the project
 
@@ -26,18 +28,18 @@ python app.py
 
 Open **http://localhost:8080**.
 
-Stop the Flask server with **Ctrl+C** before running Docker on the same host port.
+Stop the Flask server with **Ctrl+C** when you finish the local demo. On systems where `python` is unavailable, use `python3`.
 
 ## 3. Build and run the normal Docker image
 
 ```bash
 docker build -f Dockerfile.normal -t flask-app:normal .
-docker run -d --name flask-normal -p 8081:8080 flask-app:normal
+docker run -d --name flask-normal -p 127.0.0.1:8081:8080 flask-app:normal
 ```
 
 Open **http://localhost:8081**.
 
-The syntax is `-p HOST_PORT:CONTAINER_PORT`. The Flask application listens on **8080 inside the container**; **8081** is the port you access on your laptop.
+The basic syntax is `-p HOST_PORT:CONTAINER_PORT`. Adding `127.0.0.1:` restricts access to your own machine. The Flask application listens on **8080 inside the container**; **8081** is the port you access on your laptop.
 
 ## 4. Inspect and debug
 
@@ -104,6 +106,21 @@ Optional: remove the demo images.
 ```bash
 docker rmi flask-app:normal flask-app:optimized
 ```
+
+## Troubleshooting
+
+| Problem | Solution |
+| --- | --- |
+| Docker daemon is not running | Start Docker Desktop or the Docker service. |
+| Port is already allocated | Choose another host port; keep container port 8080. |
+| Container name already exists | Remove your old demo container with `docker rm -f flask-normal` (or the relevant name), or choose a different name. |
+| Container exits unexpectedly | Run `docker ps -a` and `docker logs <container-name>`. |
+| Shell not found in Distroless | Expected behavior. Use `docker logs flask-optimized`. |
+| Browser cannot connect | Check container status, logs, and the host port. |
+
+Both Dockerfiles use Python 3.13 with Debian 13 (Trixie) to keep the builder and runtime compatible. Flask is pinned to version 3.1.2.
+
+This app uses Flask's development server and an in-memory counter for learning purposes, not production deployment.
 
 ## Quick reference
 
