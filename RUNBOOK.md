@@ -58,7 +58,7 @@ The optimized Dockerfile uses a **multi-stage build** and a **Distroless Python 
 
 ```bash
 docker build -f Dockerfile.optimized -t flask-app:optimized .
-docker run -d --name flask-optimized -p 8082:8080 flask-app:optimized
+docker run -d --name flask-optimized -p 127.0.0.1:8082:8080 flask-app:optimized
 ```
 
 Open **http://localhost:8082**.
@@ -76,8 +76,8 @@ Image sizes depend on the downloaded base-image versions and your platform. Dist
 Each container runs the same app on its own internal port 8080, but has a different host port.
 
 ```bash
-docker run -d --name flask-3 -p 8083:8080 flask-app:optimized
-docker run -d --name flask-4 -p 8084:8080 flask-app:optimized
+docker run -d --name flask-3 -p 127.0.0.1:8083:8080 flask-app:optimized
+docker run -d --name flask-4 -p 127.0.0.1:8084:8080 flask-app:optimized
 docker ps
 ```
 
